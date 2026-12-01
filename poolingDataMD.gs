@@ -53,7 +53,7 @@ var MAIN_DEALERS = [
   "D2Z - PT Capella Dinamik Nusantara - Riau Daratan",
   "D3Z - PT Capella Dinamik Nusantara - Riau Kepulauan",
   "E20 - PT Sinar Sentosa Primatama",
-  "G01 - Astra Motor Palembang",
+  "G01 - Astra Motor Sumsel",
   "G02 - Astra Motor Bengkulu",
   "G5Z - PT Asia Surya Perkasa",
   "H2Z - PT Tunas Dwipa Matra",
@@ -61,20 +61,20 @@ var MAIN_DEALERS = [
   "I3Z - PT Wahana Makmur Sejati",
   "J10 - PT Daya Adicipta Motora",
   "J20 - PT Mitra Sendang Kemakmuran",
-  "K0Z - Astra Motor Semarang",
+  "K0Z - Astra Motor Jateng",
   "L01 - Astra Motor Yogyakarta",
   "M2Z - PT Mitra Pinasthika Mulia - Surabaya",
   "M3Z - PT Mitra Pinasthika Mulia - Malang",
-  "N01 - Astra Motor Denpasar",
-  "N02 - Astra Motor Mataram",
-  "Q01 - Astra Motor Pontianak",
-  "R4Z - Astra Motor Balikpapan",
-  "R5Z - Astra Motor Samarinda",
+  "N01 - Astra Motor Bali",
+  "N02 - Astra Motor NTB",
+  "Q01 - Astra Motor Kalbar",
+  "R4Z - Astra Motor Kaltim 1",
+  "R5Z - Astra Motor Kaltim 2",
   "T10 - PT Trio Motor",
   "U10 - PT Daya Adicipta Wisesa",
   "V2Z - PT Anugerah Perdana",
-  "W01 - Astra Motor Makassar",
-  "Z11"
+  "W01 - Astra Motor Sulsel",
+  "Z11 - Astra Motor Papua"
 ];
 
 // Kunci Script Properties (dipakai agar setup bersifat idempotent / aman diulang)
