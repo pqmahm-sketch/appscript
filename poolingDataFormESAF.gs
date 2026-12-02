@@ -235,17 +235,32 @@ function processResponseESAF_(resp, logSheet, skipExisting) {
   try { email = resp.getRespondentEmail() || ""; } catch (err) {}
 
   var dealerFull = "";
+  var mdFound = false;
   var fileIds = [];
   var items = resp.getItemResponses();
   for (var i = 0; i < items.length; i++) {
     var it = items[i];
-    var type = it.getItem().getType();
-    if (type === FormApp.ItemType.LIST) {
+    var item = it.getItem();
+    var type = item.getType();
+
+    // Dropdown Main Dealer HARUS dicocokkan berdasarkan JUDUL pertanyaan.
+    // Form ini punya beberapa dropdown lain (mis. "Type Motor", "Jenis Rangka"),
+    // jadi kalau hanya cek tipe LIST, dropdown terakhir ("Jenis Rangka" = eSAF)
+    // akan menimpa nilai Main Dealer -> kode MD & folder jadi salah.
+    if (type === FormApp.ItemType.LIST &&
+        item.getTitle().trim().toLowerCase() === ESAF_DROPDOWN_TITLE.toLowerCase()) {
       dealerFull = String(it.getResponse() || "").trim();
+      mdFound = true;
     } else if (type === FormApp.ItemType.FILE_UPLOAD) {
       var r = it.getResponse();
       if (r && r.length) fileIds = fileIds.concat(r);
     }
+  }
+
+  if (!mdFound) {
+    Logger.log("PERINGATAN: pertanyaan dropdown '" + ESAF_DROPDOWN_TITLE +
+      "' tidak ditemukan pada response ini. Periksa judul pertanyaan Main Dealer di form " +
+      "(atau sesuaikan ESAF_DROPDOWN_TITLE).");
   }
 
   var code = getCodeESAF_(dealerFull) || "TANPA_MD";
